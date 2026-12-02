@@ -6,7 +6,7 @@ Personagens novos (fictícios), um perfil de cliente em cada peça:
 |---|---|---|---|
 | Reels (24s) | **Val, 54**, anfitriã da ceia de 18 pessoas | mãe/tia que organiza a família | alcance e compartilhamento |
 | Imagem | **Marina e Tetê**, primeiro Natal juntas | casal que divide a casa | comentários (debate) |
-| Carrossel (8) | **Seu Juvenal, 71**, mestre de obras aposentado e desconfiado de app | público mais velho, que tem receio de tecnologia | mostrar o app passo a passo, salvamentos |
+| Carrossel (8) | **Seu Juvenal, 71**, aposentado e desconfiado de app | público mais velho, que tem receio de tecnologia | mostrar o app passo a passo, salvamentos |
 
 Melhores horários pelo Metricool (Instagram, esta semana): **10h** (pico) e **18h**.
 
@@ -68,7 +68,7 @@ Pode responder, prometemos não contar pra sua família.
 
 ---
 
-## 3. Carrossel: "Manual da obra do Seu Juvenal" (`carrossel-seu-juvenal-app/slide-1..8.png`)
+## 3. Carrossel: "Seu Juvenal aprova o app" (`carrossel-seu-juvenal/slide-1..8.png`)
 
 Foco: como o app funciona, uma tela por passo.
 
@@ -83,17 +83,17 @@ Foco: como o app funciona, uma tela por passo.
 
 **Instagram / Facebook**
 
-40 anos de obra e o Seu Juvenal nunca confiou em aplicativo 👷‍♂️ Aí chegou a ceia.
+O Seu Juvenal nunca confiou em aplicativo 👴 A vida toda fez a lista no papel de pão. Aí chegou a ceia, e o neto instalou o Lugar Certo.
 
-Ele fez do jeito que sabe: planta primeiro, tijolo depois.
-📐 Criou a lista "Ceia 24/12" pelo modelo
+O que ele fez, passo a passo:
+📝 Criou a lista "Ceia 24/12" pelo modelo
 🛒 No corredor, marcou cada item com o preço e viu o total antes do caixa
 📷 Leu o código de barras e o item entrou sozinho
 ✅ Em casa, conferiu sacola por sacola
 🧾 Escaneou a nota fiscal e guardou os preços pra próxima compra
 👦 Dividiu a lista com o neto: um no açougue, outro no mercado, ninguém compra repetido
 
-Veredito do mestre de obras: "Aprovado. Pode usar."
+Veredito do Seu Juvenal: "Aprovado. Pode usar."
 
 Grátis: 1 lista nova por mês, modelo básico e total antes do caixa.
 🎁 Premium com 14 dias grátis, sem cartão. Depois, R$ 9,90/mês, e você cancela quando quiser.

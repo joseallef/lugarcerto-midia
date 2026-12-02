@@ -2,15 +2,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0}
-.c{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Geist,sans-serif;color:#0f172a;
-  background-color:#F3F7FB;background-image:linear-gradient(#cfe0f1 2px,transparent 2px),linear-gradient(90deg,#cfe0f1 2px,transparent 2px),linear-gradient(#e3edf7 1px,transparent 1px),linear-gradient(90deg,#e3edf7 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-2px -2px}
-.dark{background-color:#0d2a4a;background-image:linear-gradient(rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);color:#fff}
+.c{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Geist,sans-serif;color:#0f172a;background-color:#FFF6E5;background-image:radial-gradient(#f5b83d55 3px,transparent 4px),radial-gradient(#05966933 3px,transparent 4px);background-size:90px 90px,90px 90px;background-position:0 0,45px 45px}
+.dark{background-color:#022c22;background-image:radial-gradient(#f5b83d44 3px,transparent 4px),radial-gradient(#34d39933 3px,transparent 4px);background-size:90px 90px,90px 90px;background-position:0 0,45px 45px;color:#fff}
 .top{position:absolute;left:56px;right:56px;top:48px;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .brand{display:flex;gap:14px;align-items:center;font-weight:700;font-size:30px}
-.stamp{font-family:'Geist Mono';font-weight:700;font-size:22px;letter-spacing:.08em;border:4px solid currentColor;padding:8px 16px;border-radius:8px;transform:rotate(3deg);color:#2f5d8a}
+.stamp{font-family:'Geist Mono';font-weight:700;font-size:22px;letter-spacing:.08em;border:4px solid currentColor;padding:8px 16px;border-radius:8px;transform:rotate(3deg);color:#047857}
 .dark .stamp{color:#F5B83D}
-.kick{font-family:'Geist Mono';font-weight:700;font-size:24px;letter-spacing:.1em;color:#2f5d8a;text-transform:uppercase}
+.kick{font-family:'Geist Mono';font-weight:700;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:#047857}
 .dark .kick{color:#F5B83D}
 h1{font-family:'Bricolage Grotesque';font-weight:800;margin:0;letter-spacing:-1.5px;line-height:.98}
 .hl{background:#F5B83D;padding:0 12px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#0f172a}
@@ -22,7 +20,7 @@ svg.art{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .free{background:#d1fae5;color:#065f46;border:3px solid #047857}
 .prem{max-width:430px;border-radius:20px;background:#F5B83D;color:#451a03;border:3px solid #b07d12}
 .foot{position:absolute;left:56px;right:56px;bottom:34px;font-size:21px;color:#5b6b80;z-index:6;display:flex;justify-content:space-between;align-items:center}
-.dark .foot{color:#a7c3e0}
+.dark .foot{color:#a7f3d0}
 .swipe{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;color:#0f172a;background:#F5B83D;border-radius:999px;padding:10px 24px}
 /* celular */
 .phone{position:absolute;z-index:3;width:500px;height:900px;background:#0b0f19;border-radius:64px;padding:16px;box-shadow:0 30px 60px -30px rgba(13,42,74,.6)}
@@ -62,7 +60,7 @@ svg.art{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 const n=+(location.hash.slice(1)||1), T=8;
 const c=document.getElementById('c');
 const icon=`<svg width="52" height="52">${brandIcon(0,0,52)}</svg>`;
-const hdr=()=>`<div class="top"><div class="brand">${icon}Lugar Certo</div><div class="stamp">MANUAL DA OBRA · ${n}/${T}</div></div>`;
+const hdr=()=>`<div class="top"><div class="brand">${icon}Lugar Certo</div><div class="stamp">PASSO A PASSO · ${n}/${T}</div></div>`;
 const foot=(l,r='')=>`<div class="foot"><span>${l}</span><span>${r}</span></div>`;
 const art=(inner)=>`<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">${inner}</svg>`;
 const J=(x,y,s,o)=>art(`<g transform="translate(${x},${y}) scale(${s})">${juvenal(Object.assign({id:'j'+n},o))}</g>`);
@@ -73,20 +71,20 @@ const FOOT='Telas ilustrativas · Personagem fictício';
 
 const S={
 1:()=>{ c.classList.add('dark'); return hdr()+
- `<div class="head" style="top:150px"><div class="kick">Seu Juvenal, 71 · mestre de obras aposentado</div>
+ `<div class="head" style="top:150px"><div class="kick">Seu Juvenal, 71 · aposentado</div>
   <h1 style="font-size:96px;margin-top:16px">Ele nunca confiou<br>em aplicativo.<br><span class="hl">Aí veio a ceia.</span></h1>
-  <p style="color:#d7e6f5;max-width:560px">40 anos de obra. Ele sabe que nada sai bom sem planta. Veja como ele montou a ceia no Lugar Certo, passo a passo.</p></div>`+
- J(800,1010,1.15,{prop:'trena',armR:[70,10],tape:220,mouth:'flat',brow:1.1,look:[-0.5,0.2],legsOn:true})+
+  <p style="color:#d1fae5;max-width:560px">A vida toda fez a lista no papel de pão. Este ano, o neto instalou o Lugar Certo. Veja como ele montou a ceia, passo a passo.</p></div>`+
+ J(800,1010,1.15,{armR:[150,-30],mouth:'flat',brow:1.1,look:[-0.5,0.2],legsOn:true})+
  foot('Personagem fictício','<span class="swipe">arraste →</span>'); },
 
 2:()=>hdr()+
- `<div class="head"><div class="kick">Passo 1 · a planta</div><h1 style="font-size:76px;margin-top:10px">Criou a lista <span class="hl">Ceia 24/12</span></h1>
+ `<div class="head"><div class="kick">Passo 1 · criar a lista</div><h1 style="font-size:76px;margin-top:10px">Criou a lista <span class="hl">Ceia 24/12</span></h1>
  <p>Começou pelo modelo pronto, separado por corredor, e tirou o que não ia usar. A lista nasce organizada.</p></div>`+
  phone(530,400,`<div class="nav"><span class="bk">‹</span>Ceia 24/12</div><div class="sub">Lista nova · 0 de 14 itens</div><span class="chip">✓ Criada a partir do modelo</span>
   <div class="sec">Mercearia</div>${it('Arroz 5 kg')}${it('Farofa pronta 500 g')}${it('Uva-passa 200 g')}
   <div class="sec">Açougue</div>${it('Chester')}${it('Pernil')}
   <div class="sec">Bebidas</div>${it('Refrigerante 2 L')}${it('Gelo 5 kg')}`)+
- `<div class="note" style="left:56px;top:640px;transform:rotate(-3deg);width:420px">“Planta primeiro. Tijolo depois.”</div>`+
+ `<div class="note" style="left:56px;top:640px;transform:rotate(-3deg);width:420px">“Papel de pão, nunca mais.”</div>`+
  `<div class="tag free" style="left:56px;top:800px;max-width:420px;border-radius:20px">Grátis: 1 lista nova por mês e modelo básico</div>`+
  J(250,1290,.6,{mouth:'smile',armR:[150,-20],look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
@@ -96,7 +94,7 @@ const S={
   ${it('Arroz 5 kg','R$ 26,90',true)}${it('Farofa pronta 500 g','R$ 9,49',true)}${it('Chester 3,5 kg','R$ 89,90',true)}${it('Pernil 4 kg','R$ 103,60',true)}${it('Refrigerante 2 L ×8','R$ 79,20',true)}
   ${it('Gelo 5 kg ×2','<span class="inp">R$ 31,80</span>',true,'focus')}${it('Panetone ×2','')}${it('Guardanapos','')}
   ${bar('No carrinho agora','R$ 340,89')}`)+
- `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Mede antes de concretar. Na fila do caixa não tem susto.”</div>`+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Agora eu sei quanto vai dar antes da fila do caixa.”</div>`+
  `<div class="tag free" style="left:56px;top:700px">Grátis</div>`+
  J(250,1290,.6,{prop:'calc',armR:[150,20],mouth:'smile',brow:0.6,look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
@@ -106,22 +104,22 @@ const S={
   <div class="cam"><div style="position:absolute;inset:60px 70px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px">${[...Array(26)].map((_,i)=>`<i style="display:block;width:${[3,6,3,9,3][i%5]}px;height:150px;background:#111"></i>`).join('')}</div><div class="frame" style="width:300px;height:220px"></div><div class="laser"></div></div>
   <div class="toast" style="top:560px;border-color:#059669"><span class="av" style="background:#059669">✓</span><div><b>Adicionado à lista</b><br><span style="color:#5b6b80">Farofa pronta 500 g</span></div></div>
   <div style="position:absolute;top:680px;left:0;right:0">${it('Farofa pronta 500 g','R$ 9,49',true)}${it('Panetone ×2','')}</div>`)+
- `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“É o prumo do mercado: não tem como sair torto.”</div>`+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Achei que era coisa de caixa de mercado. É fácil.”</div>`+
  `<div class="tag prem" style="left:56px;top:660px">Premium</div>`+
  J(250,1290,.6,{mouth:'o',mouthOpen:.4,eyes:'wide',brow:-0.8,armL:[150,30],look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
 5:()=>hdr()+
- `<div class="head"><div class="kick">Passo 4 · vistoria</div><h1 style="font-size:76px;margin-top:10px">Em casa, conferiu<br><span class="hl">sacola por sacola</span></h1></div>`+
+ `<div class="head"><div class="kick">Passo 4 · conferência em casa</div><h1 style="font-size:76px;margin-top:10px">Em casa, conferiu<br><span class="hl">sacola por sacola</span></h1></div>`+
  phone(530,400,`<div class="nav"><span class="bk">‹</span>Conferência em casa</div><div class="sub">13 de 14 conferidos</div><div class="prog"><i style="width:93%"></i></div>
   ${it('Arroz 5 kg','',true)}${it('Farofa pronta 500 g','',true)}${it('Chester 3,5 kg','',true)}${it('Pernil 4 kg','',true)}${it('Refrigerante 2 L ×8','',true)}${it('Panetone ×2','',true)}
   <div class="it" style="border-color:#b45309;background:#fef3c7"><span class="ck" style="border-color:#b45309"></span><span class="nm"><b>Gelo 5 kg ×2</b><br><span style="font-size:16px;color:#92400e">Falta conferir</span></span></div>
   ${bar('Conferência','13 de 14','Finalizar')}`)+
- `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Obra só é entregue depois da vistoria. Compra também.”</div>`+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Antes eu só descobria o que faltou na hora da ceia.”</div>`+
  `<div class="tag prem" style="left:56px;top:660px">Premium</div>`+
  J(250,1290,.6,{mouth:'smile',brow:0.9,look:[0.7,0.3],armR:[150,-20]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
 6:()=>hdr()+
- `<div class="head"><div class="kick">Passo 5 · diário de obra</div><h1 style="font-size:76px;margin-top:10px">A nota fiscal virou<br><span class="hl">histórico de preço</span></h1></div>`+
+ `<div class="head"><div class="kick">Passo 5 · nota fiscal</div><h1 style="font-size:76px;margin-top:10px">A nota fiscal virou<br><span class="hl">histórico de preço</span></h1></div>`+
  phone(530,400,`<div class="nav"><span class="bk">‹</span>Importar nota fiscal</div><div class="sub">QR Code do cupom lido</div><span class="chip">✓ 14 itens importados com preço</span>
   ${it('Chester 3,5 kg','R$ 89,90',true)}${it('Pernil 4 kg','R$ 103,60',true)}${it('Refrigerante 2 L ×8','R$ 79,20',true)}
   <div class="sec">Comparado com a última compra</div>
@@ -133,7 +131,7 @@ const S={
  J(250,1290,.6,{mouth:'smile',eyes:'happy',armL:[150,30]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
 7:()=>hdr()+
- `<div class="head"><div class="kick">Passo 6 · todo mestre tem ajudante</div><h1 style="font-size:76px;margin-top:10px">Dividiu a lista<br>com o <span class="hl">neto Caio</span></h1></div>`+
+ `<div class="head"><div class="kick">Passo 6 · lista compartilhada</div><h1 style="font-size:76px;margin-top:10px">Dividiu a lista<br>com o <span class="hl">neto Caio</span></h1></div>`+
  phone(530,400,`<div class="nav"><span class="bk">‹</span>Ceia 24/12</div><div class="sub">Comprando · 11 de 14 itens</div>
   <span class="chip"><span class="av" style="width:26px;height:26px;font-size:14px;background:#5b6470">J</span><span class="av" style="width:26px;height:26px;font-size:14px;background:#2563eb">C</span>Compartilhada com Caio</span>
   <div style="height:150px"></div>
@@ -145,13 +143,13 @@ const S={
  J(250,1290,.6,{mouth:'grin',eyes:'happy',armR:[160,-30]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
 
 8:()=>{ c.classList.add('dark'); return hdr()+
- `<div class="head"><div class="kick">Vistoria final do Seu Juvenal</div><h1 style="font-size:84px;margin-top:10px">“Aprovado.<br><span class="hl">Pode usar.”</span></h1>
+ `<div class="head"><div class="kick">Veredito do Seu Juvenal</div><h1 style="font-size:84px;margin-top:10px">“Aprovado.<br><span class="hl">Pode usar.”</span></h1>
   <div class="plans">
    <div class="plan" style="background:#fff;color:#0f172a"><h3>Grátis</h3><ul><li>1 lista nova por mês</li><li>Modelo básico</li><li>Marcar e ver o total antes do caixa</li><li>Finanças da casa no site</li></ul></div>
    <div class="plan" style="background:#F5B83D;color:#451a03"><h3>Premium</h3><ul><li>Listas ilimitadas</li><li>Código de barras</li><li>Nota fiscal e histórico de preços</li><li>Conferência em casa</li><li>+1 pessoa na mesma assinatura</li></ul></div>
   </div>
   <p style="color:#fff;font-weight:700;margin-top:24px">Premium: 14 dias grátis, sem cartão. Depois, R$ 9,90/mês. Cancele quando quiser.</p>
-  <p style="color:#d7e6f5;margin-top:8px">Android: Play Store · iPhone e PC: <b style="color:#34d399">lugarcerto.tec.br</b></p></div>`+
+  <p style="color:#d1fae5;margin-top:8px">Android: Play Store · iPhone e PC: <b style="color:#34d399">lugarcerto.tec.br</b></p></div>`+
  J(900,1290,.62,{mouth:'grin',eyes:'happy',armR:[150,-40],armL:[20,8]})+foot('Salve 📌 e mande pra quem faz a ceia'); }
 };
 c.innerHTML=S[n]();
