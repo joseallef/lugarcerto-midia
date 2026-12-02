@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+.c{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Geist,sans-serif;color:#0f172a;
+  background-color:#F3F7FB;
+  background-image:linear-gradient(#cfe0f1 2px,transparent 2px),linear-gradient(90deg,#cfe0f1 2px,transparent 2px),linear-gradient(#e3edf7 1px,transparent 1px),linear-gradient(90deg,#e3edf7 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-2px -2px}
+.dark{background-color:#0d2a4a;background-image:linear-gradient(rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);color:#fff}
+.top{position:absolute;left:64px;right:64px;top:52px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.brand{display:flex;gap:14px;align-items:center;font-weight:700;font-size:30px}
+.stamp{font-family:'Geist Mono';font-weight:700;font-size:22px;letter-spacing:.08em;border:4px solid currentColor;padding:8px 16px;border-radius:8px;transform:rotate(3deg);color:#2f5d8a}
+.dark .stamp{color:#F5B83D}
+.kick{font-family:'Geist Mono';font-weight:700;font-size:24px;letter-spacing:.12em;color:#2f5d8a;text-transform:uppercase}
+.dark .kick{color:#F5B83D}
+h1{font-family:'Bricolage Grotesque';font-weight:800;margin:0;letter-spacing:-1.5px;line-height:.98}
+.hl{background:#F5B83D;padding:0 12px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#0f172a}
+.body{position:absolute;left:64px;right:64px;top:150px;z-index:2}
+svg.art{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.tbl{background:#fff;border:4px solid #0f172a;border-radius:24px;overflow:hidden;margin-top:30px}
+.row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 28px;border-top:3px dashed #cbd5e1;align-items:center}
+.row:first-child{border-top:0}
+.row .n{font-size:34px;font-weight:600}
+.row .n small{display:block;font-size:24px;font-weight:500;color:#5b6b80;margin-top:2px}
+.row .q{font-family:'Geist Mono';font-weight:700;font-size:36px;color:#047857;white-space:nowrap;background:#d1fae5;padding:6px 16px;border-radius:12px}
+.note{position:absolute;z-index:4;font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;line-height:1.1;background:#fff;border:4px solid #0f172a;border-radius:24px;padding:18px 22px;box-shadow:8px 8px 0 #0f172a}
+.foot{position:absolute;left:64px;right:64px;bottom:40px;font-size:22px;color:#5b6b80;z-index:3;display:flex;justify-content:space-between}
+.dark .foot{color:#a7c3e0}
+.swipe{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;color:#0f172a;background:#F5B83D;border-radius:999px;padding:10px 24px}
+.steps{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.step{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start;background:#fff;border:4px solid #0f172a;border-radius:24px;padding:22px 26px}
+.step b{font-family:'Bricolage Grotesque';font-weight:800;font-size:64px;line-height:1;color:#2f5d8a}
+.step p{margin:0;font-size:33px;line-height:1.25;font-weight:500}
+.step p strong{font-weight:700}
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:4px solid #0f172a;border-radius:24px;overflow:hidden;margin-top:28px}
+.list2 div{padding:16px 22px;font-size:29px;font-weight:500;border-top:3px dashed #cbd5e1;display:flex;justify-content:space-between;gap:10px}
+.list2 div:nth-child(odd){border-right:3px dashed #cbd5e1}
+.list2 div:nth-child(-n+2){border-top:0}
+.list2 span{font-family:'Geist Mono';font-weight:700;color:#047857;white-space:nowrap}
+.offer{margin-top:26px;background:#022c22;color:#fff;border-radius:26px;padding:26px 30px}
+.offer p{margin:0 0 10px;font-size:31px;line-height:1.3}
+.offer .pr{display:inline-block;background:#F5B83D;color:#022c22;font-weight:700;border-radius:999px;padding:8px 20px;font-size:27px;margin-top:6px}
+</style></head><body>
+<div class="c" id="c"></div>
+<script src="chars.js"></script>
+<script>
+const n=+(location.hash.slice(1)||1);
+const c=document.getElementById('c');
+const icon=`<svg width="52" height="52">${brandIcon(0,0,52)}</svg>`;
+const hdr=(dark)=>`<div class="top"><div class="brand">${icon}Lugar Certo</div><div class="stamp">PLANTA DA CEIA · ${n}/7</div></div>`;
+const foot=(l,r='')=>`<div class="foot"><span>${l}</span><span>${r}</span></div>`;
+const art=(inner)=>`<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">${inner}</svg>`;
+// linha de cota (estilo planta)
+const cota=(x1,y,x2,label,col='#2f5d8a')=>`<g stroke="${col}" stroke-width="4"><path d="M${x1} ${y} H${x2} M${x1} ${y-16} V${y+16} M${x2} ${y-16} V${y+16}"/></g><path d="M${x1+4} ${y} l18 -9 v18z M${x2-4} ${y} l-18 -9 v18z" fill="${col}"/><rect x="${(x1+x2)/2-label.length*9-14}" y="${y-22}" width="${label.length*18+28}" height="44" rx="8" fill="#F3F7FB"/><text x="${(x1+x2)/2}" y="${y+10}" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="28" fill="${col}">${label}</text>`;
+
+const S={
+1:()=>{ c.classList.add('dark'); return hdr(1)+
+ `<div class="body" style="top:170px"><div class="kick">Seu Juvenal, 71 · mestre de obras aposentado</div>
+  <h1 style="font-size:104px;margin-top:18px">Quanto comprar<br>pra ceia, <span class="hl">por pessoa</span></h1>
+  <p style="font-size:36px;line-height:1.3;margin:26px 0 0;max-width:640px;color:#d7e6f5">Ele calcula ceia como calculava cimento: conta as cabeças primeiro. Sem faltar e sem sobrar 4 kg de arroz.</p></div>`+
+ art(`<g transform="translate(830,1010) scale(1.15)">${juvenal({prop:'trena',armR:[70,10],tape:220,mouth:'smile',eyes:'open',look:[-0.5,0.2],legsOn:true,id:'c1'})}</g>`+cota(70,1150,560,'ceia de 10 = 10 cabeças','#F5B83D'))+
+ foot('Personagem ilustrativo','<span class="swipe">arraste →</span>'); },
+2:()=>hdr()+
+ `<div class="body"><div class="kick">Regra nº 1 da obra</div><h1 style="font-size:84px;margin-top:12px">Antes do material,<br><span class="hl">conte as cabeças.</span></h1>
+  <div class="steps">
+   <div class="step"><b>1</b><p><strong>Conte os adultos.</strong> Criança até uns 10 anos conta como meia porção.</p></div>
+   <div class="step"><b>2</b><p><strong>Escolha 1 prato principal.</strong> Vai servir 2 carnes? Use metade da quantidade de cada.</p></div>
+   <div class="step"><b>3</b><p><strong>Multiplique pela tabela</strong> dos próximos slides. Pronto: é a sua lista.</p></div>
+  </div></div>`+
+ art(`<g transform="translate(900,1240) scale(.62)">${juvenal({prop:'calc',armR:[150,20],mouth:'smile',brow:0.8,look:[-0.6,0],id:'c2'})}</g>`)+foot('Arraste para a tabela →'),
+3:()=>hdr()+
+ `<div class="body"><div class="kick">Tabela 1 · o prato principal</div><h1 style="font-size:84px;margin-top:12px">A estrutura<br>da ceia</h1>
+  <div class="tbl">
+   <div class="row"><div class="n">Peru, chester ou frango<small>assado, com osso</small></div><div class="q">450 g</div></div>
+   <div class="row"><div class="n">Pernil ou lombo<small>com osso</small></div><div class="q">350 g</div></div>
+   <div class="row"><div class="n">Carne sem osso<small>maminha, alcatra, lagarto</small></div><div class="q">250 g</div></div>
+   <div class="row"><div class="n">Bacalhau dessalgado<small>se for o prato principal</small></div><div class="q">250 g</div></div>
+  </div><p style="font-size:30px;margin-top:22px;font-weight:600">Por adulto. Duas carnes? Metade de cada.</p></div>`+
+ `<div class="note" style="right:56px;bottom:110px;transform:rotate(3deg);max-width:420px">“Osso pesa e ninguém come. Por isso a conta com osso é maior.”</div>`+
+ art(`<g transform="translate(170,1300) scale(.55)">${juvenal({mouth:'talk',mouthOpen:.6,armL:[150,30],brow:0.3,look:[0.6,0],id:'c3'})}</g>`)+foot('',''),
+4:()=>hdr()+
+ `<div class="body"><div class="kick">Tabela 2 · acabamento</div><h1 style="font-size:84px;margin-top:12px">Acompanhamentos<br>e sobremesa</h1>
+  <div class="tbl">
+   <div class="row"><div class="n">Arroz<small>cru</small></div><div class="q">70 g</div></div>
+   <div class="row"><div class="n">Farofa<small>pronta</small></div><div class="q">50 g</div></div>
+   <div class="row"><div class="n">Salpicão ou salada de maionese</div><div class="q">120 g</div></div>
+   <div class="row"><div class="n">Frutas</div><div class="q">150 g</div></div>
+   <div class="row"><div class="n">Sobremesa<small>pavê, torta, pudim</small></div><div class="q">1 porção</div></div>
+   <div class="row"><div class="n">Panetone</div><div class="q">1 a cada 8</div></div>
+  </div></div>`+foot('Por adulto, numa ceia com vários pratos.'),
+5:()=>hdr()+
+ `<div class="body"><div class="kick">Tabela 3 · a fundação</div><h1 style="font-size:84px;margin-top:12px">Bebida e gelo<br><span class="hl">não se economiza</span></h1>
+  <div class="tbl">
+   <div class="row"><div class="n">Refrigerante ou suco</div><div class="q">600 ml a 1 L</div></div>
+   <div class="row"><div class="n">Água</div><div class="q">500 ml</div></div>
+   <div class="row"><div class="n">Gelo</div><div class="q">500 g</div></div>
+  </div></div>`+
+ `<div class="note" style="left:64px;top:860px;transform:rotate(-2deg);max-width:560px">“Gelo é fundação. Sem fundação, a festa derrete. É dezembro no Brasil.”</div>`+
+ art(`<g transform="translate(860,1290) scale(.72)">${juvenal({mouth:'smile',eyes:'happy',armR:[160,-20],armL:[20,8],id:'c5'})}</g>`)+foot('Por pessoa.'),
+6:()=>hdr()+
+ `<div class="body"><div class="kick">Orçamento pronto · 10 adultos</div><h1 style="font-size:80px;margin-top:12px">A lista da ceia<br>de 10 pessoas</h1>
+  <div class="list2">
+   <div>Ave com osso<span>4,5 kg</span></div><div>Arroz<span>700 g</span></div>
+   <div>Farofa pronta<span>500 g</span></div><div>Salpicão<span>1,2 kg</span></div>
+   <div>Frutas<span>1,5 kg</span></div><div>Sobremesa<span>10 porções</span></div>
+   <div>Panetone<span>2 un.</span></div><div>Refri ou suco<span>8 L</span></div>
+   <div>Água<span>5 L</span></div><div>Gelo<span>5 kg</span></div>
+  </div>
+  <p style="font-size:31px;line-height:1.3;margin-top:26px;font-weight:500">Farofa: <strong>UMA</strong>. Combine no grupo quem leva o quê antes, ou chegam três.</p></div>`+
+ art(cota(64,1205,1016,'10 cabeças × tabela = esta lista'))+foot('Salve 📌 e use no mercado.'),
+7:()=>{ c.classList.add('dark'); return hdr()+
+ `<div class="body"><div class="kick">Dica de bolso do Seu Juvenal</div><h1 style="font-size:74px;margin-top:12px">A 2ª parcela do 13º<br>cai <span class="hl">até 20/12.</span></h1>
+  <p style="font-size:33px;line-height:1.3;margin:22px 0 0;color:#d7e6f5;max-width:900px">Compre antes o que não estraga (arroz, farofa, refri). Carne, frutas e gelo ficam para 1 ou 2 dias antes da ceia.</p>
+  <div class="offer"><p><b>Monte essa lista no Lugar Certo, grátis.</b> No mercado, marque o que pegou e veja o total antes do caixa.</p>
+  <p style="font-size:28px;color:#a7f3d0">No Premium você divide a lista com +1 pessoa, importa a nota fiscal e guarda os preços pro Natal que vem.</p>
+  <span class="pr">14 dias grátis, sem cartão · depois R$ 9,90/mês · cancele quando quiser</span></div>
+  <p style="font-size:30px;margin-top:24px;font-weight:700">Android: Play Store · iPhone e PC: <span style="color:#34d399">lugarcerto.tec.br</span></p></div>`+
+ art(`<g transform="translate(900,1300) scale(.5)">${juvenal({mouth:'smile',eyes:'happy',armR:[150,-30],id:'c7'})}</g>`)+
+ foot('Quantidades médias de referência. Ajuste ao apetite da sua turma.'); }
+};
+c.innerHTML=S[n]();
+</script></body></html>

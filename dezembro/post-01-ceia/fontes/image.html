@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+.c{width:1080px;height:1350px;position:relative;overflow:hidden;background:#FFF6E5;font-family:Geist,sans-serif;color:#0f172a}
+.split{position:absolute;inset:0}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:14px;align-items:center;font-weight:700;font-size:32px}
+.pill{background:#022c22;color:#F5B83D;border-radius:999px;padding:12px 24px;font-weight:700;font-size:26px}
+h1{position:absolute;left:64px;right:64px;top:140px;margin:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:44px;line-height:1.05;color:#065f46}
+h2{position:absolute;left:64px;right:64px;top:196px;margin:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:104px;line-height:.95;letter-spacing:-2px}
+h2 em{font-style:normal;background:#F5B83D;padding:0 14px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+svg.art{position:absolute;left:0;top:0}
+.team{position:absolute;top:448px;font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:#fff;padding:10px 22px;border-radius:14px}
+.card{position:absolute;left:48px;right:48px;bottom:48px;background:#fff;border-radius:32px;padding:30px 34px;box-shadow:0 18px 40px -18px rgba(2,44,34,.45)}
+.card p{margin:0;font-size:31px;line-height:1.32;font-weight:500}
+.card b{color:#047857}
+.cta{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cta .q{font-family:'Bricolage Grotesque';font-weight:800;font-size:36px}
+.cta .s{font-size:22px;color:#5b6b80;text-align:right}
+</style></head><body>
+<div class="c">
+<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350" id="art"></svg>
+<div class="top"><div class="brand"><svg width="56" height="56" id="ic"></svg>Lugar Certo</div><div class="pill">Natal 2026</div></div>
+<h1>Primeiro Natal juntas. Primeiro debate:</h1>
+<h2>Passas na farofa: <em>tradição</em> ou crime?</h2>
+<div class="team" style="left:64px;background:#B4232A;transform:rotate(-4deg)">🍇 TIME PASSAS</div>
+<div class="team" style="right:64px;background:#047857;transform:rotate(4deg)">🚫 TIME SEM PASSAS</div>
+<div class="card">
+  <p>Marina põe a uva-passa na lista. Tetê tira. Na <b>lista compartilhada do Lugar Certo</b>, as duas veem a mudança na hora, de casas diferentes. O debate continua, mas ninguém esquece o resto da ceia.</p>
+  <div class="cta"><div class="q">Comenta: 🍇 ou 🚫?</div><div class="s">lugarcerto.tec.br<br>Personagens ilustrativos</div></div>
+</div>
+</div>
+<script src="chars.js"></script>
+<script>
+document.getElementById('ic').innerHTML=brandIcon(0,0,56);
+let g='';
+// fundo dividido em diagonal
+g+=`<path d="M0 520 L540 500 L540 1350 L0 1350Z" fill="#6d1020"/><path d="M540 500 L1080 480 L1080 1350 L540 1350Z" fill="#022c22"/>`;
+for(let i=0;i<22;i++){ const x=(i*97)%540, y=560+((i*173)%560); g+=`<circle cx="${x}" cy="${y}" r="${4+i%4}" fill="#fff" opacity=".25"/><circle cx="${540+((i*131)%540)}" cy="${560+((i*211)%560)}" r="${4+i%3}" fill="#fff" opacity=".22"/>`; }
+g+=`<g transform="translate(285,880) scale(.95)">${marina({prop:'passas',armR:[148,34],armL:[22,8],mouth:'open',brow:-0.3,look:[0.6,0],tilt:-4})}</g>`;
+g+=`<g transform="translate(800,880) scale(.95)">${tete({armL:[150,30],armR:[22,8],mouth:'flat',brow:1.2,look:[-0.7,0],tilt:4})}</g>`;
+// mão de "pare" da Tetê (braço esquerdo levantado)
+// VS
+g+=`<g transform="translate(540,820) rotate(-8) scale(.8)"><circle r="78" fill="#F5B83D" stroke="#022c22" stroke-width="8"/><text y="26" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="76" fill="#022c22">VS</text></g>`;
+document.getElementById('art').innerHTML=g;
+</script></body></html>
