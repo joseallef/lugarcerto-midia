@@ -3,120 +3,156 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0}
 .c{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Geist,sans-serif;color:#0f172a;
-  background-color:#F3F7FB;
-  background-image:linear-gradient(#cfe0f1 2px,transparent 2px),linear-gradient(90deg,#cfe0f1 2px,transparent 2px),linear-gradient(#e3edf7 1px,transparent 1px),linear-gradient(90deg,#e3edf7 1px,transparent 1px);
+  background-color:#F3F7FB;background-image:linear-gradient(#cfe0f1 2px,transparent 2px),linear-gradient(90deg,#cfe0f1 2px,transparent 2px),linear-gradient(#e3edf7 1px,transparent 1px),linear-gradient(90deg,#e3edf7 1px,transparent 1px);
   background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-2px -2px}
 .dark{background-color:#0d2a4a;background-image:linear-gradient(rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);color:#fff}
-.top{position:absolute;left:64px;right:64px;top:52px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.top{position:absolute;left:56px;right:56px;top:48px;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .brand{display:flex;gap:14px;align-items:center;font-weight:700;font-size:30px}
 .stamp{font-family:'Geist Mono';font-weight:700;font-size:22px;letter-spacing:.08em;border:4px solid currentColor;padding:8px 16px;border-radius:8px;transform:rotate(3deg);color:#2f5d8a}
 .dark .stamp{color:#F5B83D}
-.kick{font-family:'Geist Mono';font-weight:700;font-size:24px;letter-spacing:.12em;color:#2f5d8a;text-transform:uppercase}
+.kick{font-family:'Geist Mono';font-weight:700;font-size:24px;letter-spacing:.1em;color:#2f5d8a;text-transform:uppercase}
 .dark .kick{color:#F5B83D}
 h1{font-family:'Bricolage Grotesque';font-weight:800;margin:0;letter-spacing:-1.5px;line-height:.98}
 .hl{background:#F5B83D;padding:0 12px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#0f172a}
-.body{position:absolute;left:64px;right:64px;top:150px;z-index:2}
-svg.art{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
-.tbl{background:#fff;border:4px solid #0f172a;border-radius:24px;overflow:hidden;margin-top:30px}
-.row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 28px;border-top:3px dashed #cbd5e1;align-items:center}
-.row:first-child{border-top:0}
-.row .n{font-size:34px;font-weight:600}
-.row .n small{display:block;font-size:24px;font-weight:500;color:#5b6b80;margin-top:2px}
-.row .q{font-family:'Geist Mono';font-weight:700;font-size:36px;color:#047857;white-space:nowrap;background:#d1fae5;padding:6px 16px;border-radius:12px}
-.note{position:absolute;z-index:4;font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;line-height:1.1;background:#fff;border:4px solid #0f172a;border-radius:24px;padding:18px 22px;box-shadow:8px 8px 0 #0f172a}
-.foot{position:absolute;left:64px;right:64px;bottom:40px;font-size:22px;color:#5b6b80;z-index:3;display:flex;justify-content:space-between}
+.head{position:absolute;left:56px;right:56px;top:140px;z-index:4}
+.head p{font-size:31px;line-height:1.3;margin:16px 0 0;font-weight:500;max-width:960px}
+svg.art{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.note{position:absolute;z-index:6;font-family:'Bricolage Grotesque';font-weight:800;font-size:32px;line-height:1.12;background:#fff;color:#0f172a;border:4px solid #0f172a;border-radius:24px;padding:18px 22px;box-shadow:8px 8px 0 #0f172a}
+.tag{position:absolute;z-index:6;font-weight:700;font-size:24px;border-radius:999px;padding:8px 18px}
+.free{background:#d1fae5;color:#065f46;border:3px solid #047857}
+.prem{max-width:430px;border-radius:20px;background:#F5B83D;color:#451a03;border:3px solid #b07d12}
+.foot{position:absolute;left:56px;right:56px;bottom:34px;font-size:21px;color:#5b6b80;z-index:6;display:flex;justify-content:space-between;align-items:center}
 .dark .foot{color:#a7c3e0}
 .swipe{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;color:#0f172a;background:#F5B83D;border-radius:999px;padding:10px 24px}
-.steps{display:flex;flex-direction:column;gap:22px;margin-top:40px}
-.step{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start;background:#fff;border:4px solid #0f172a;border-radius:24px;padding:22px 26px}
-.step b{font-family:'Bricolage Grotesque';font-weight:800;font-size:64px;line-height:1;color:#2f5d8a}
-.step p{margin:0;font-size:33px;line-height:1.25;font-weight:500}
-.step p strong{font-weight:700}
-.list2{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:4px solid #0f172a;border-radius:24px;overflow:hidden;margin-top:28px}
-.list2 div{padding:16px 22px;font-size:29px;font-weight:500;border-top:3px dashed #cbd5e1;display:flex;justify-content:space-between;gap:10px}
-.list2 div:nth-child(odd){border-right:3px dashed #cbd5e1}
-.list2 div:nth-child(-n+2){border-top:0}
-.list2 span{font-family:'Geist Mono';font-weight:700;color:#047857;white-space:nowrap}
-.offer{margin-top:26px;background:#022c22;color:#fff;border-radius:26px;padding:26px 30px}
-.offer p{margin:0 0 10px;font-size:31px;line-height:1.3}
-.offer .pr{display:inline-block;background:#F5B83D;color:#022c22;font-weight:700;border-radius:999px;padding:8px 20px;font-size:27px;margin-top:6px}
+/* celular */
+.phone{position:absolute;z-index:3;width:500px;height:900px;background:#0b0f19;border-radius:64px;padding:16px;box-shadow:0 30px 60px -30px rgba(13,42,74,.6)}
+.scr{width:100%;height:100%;background:#f8fafc;border-radius:50px;overflow:hidden;position:relative;font-family:Geist}
+.sb{display:flex;justify-content:space-between;padding:22px 34px 6px;font-size:19px;font-weight:600}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 26px 8px;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.nav .bk{font-size:30px;color:#5b6b80}
+.sub{padding:0 26px;font-size:19px;color:#5b6b80;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#d1fae5;color:#065f46;font-weight:600;font-size:17px;border-radius:999px;padding:6px 12px;margin:8px 26px 0}
+.prog{margin:12px 26px 6px;height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:#059669}
+.sec{padding:12px 26px 4px;font-size:15px;font-weight:600;letter-spacing:.06em;color:#5b6b80;text-transform:uppercase}
+.it{display:flex;align-items:center;gap:14px;margin:0 16px 8px;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:12px 14px;font-size:20px}
+.ck{width:28px;height:28px;border-radius:8px;border:3px solid #64748b;flex:none;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:700}
+.it.on .ck{background:#059669;border-color:#059669}
+.it.on .nm{color:#5b6b80;text-decoration:line-through}
+.nm{flex:1;font-weight:500}
+.pr{font-weight:600;font-variant-numeric:tabular-nums}
+.it.focus{border-color:#047857;box-shadow:0 0 0 4px #d1fae5}
+.inp{border:2px solid #047857;border-radius:10px;padding:4px 10px;font-weight:700;color:#047857;background:#fff}
+.bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #e2e8f0;padding:16px 24px 26px;display:flex;justify-content:space-between;align-items:center}
+.bar small{display:block;font-size:17px;color:#5b6b80;font-weight:500}
+.bar b{font-size:34px;color:#047857;letter-spacing:-.5px}
+.btn{background:#047857;color:#fff;font-weight:700;font-size:20px;border-radius:14px;padding:14px 20px}
+.toast{position:absolute;left:16px;right:16px;z-index:4;background:#fff;border:3px solid #2563eb;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 30px -14px rgba(37,99,235,.6);font-size:19px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.cam{background:#111827;position:relative;height:420px;margin:8px 16px;border-radius:22px;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:5px solid #34d399;border-radius:18px}
+.laser{position:absolute;left:8%;right:8%;top:50%;height:4px;background:#ef4444;box-shadow:0 0 12px #ef4444}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.plan{border-radius:26px;padding:24px 26px;font-size:26px;line-height:1.35}
+.plan h3{margin:0 0 10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:40px}
+.plan ul{margin:0;padding-left:26px}
 </style></head><body>
 <div class="c" id="c"></div>
 <script src="chars.js"></script>
 <script>
-const n=+(location.hash.slice(1)||1);
+const n=+(location.hash.slice(1)||1), T=8;
 const c=document.getElementById('c');
 const icon=`<svg width="52" height="52">${brandIcon(0,0,52)}</svg>`;
-const hdr=(dark)=>`<div class="top"><div class="brand">${icon}Lugar Certo</div><div class="stamp">PLANTA DA CEIA · ${n}/7</div></div>`;
+const hdr=()=>`<div class="top"><div class="brand">${icon}Lugar Certo</div><div class="stamp">MANUAL DA OBRA · ${n}/${T}</div></div>`;
 const foot=(l,r='')=>`<div class="foot"><span>${l}</span><span>${r}</span></div>`;
 const art=(inner)=>`<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">${inner}</svg>`;
-// linha de cota (estilo planta)
-const cota=(x1,y,x2,label,col='#2f5d8a')=>`<g stroke="${col}" stroke-width="4"><path d="M${x1} ${y} H${x2} M${x1} ${y-16} V${y+16} M${x2} ${y-16} V${y+16}"/></g><path d="M${x1+4} ${y} l18 -9 v18z M${x2-4} ${y} l-18 -9 v18z" fill="${col}"/><rect x="${(x1+x2)/2-label.length*9-14}" y="${y-22}" width="${label.length*18+28}" height="44" rx="8" fill="#F3F7FB"/><text x="${(x1+x2)/2}" y="${y+10}" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="28" fill="${col}">${label}</text>`;
+const J=(x,y,s,o)=>art(`<g transform="translate(${x},${y}) scale(${s})">${juvenal(Object.assign({id:'j'+n},o))}</g>`);
+const phone=(x,y,inner,rot=0)=>`<div class="phone" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)"><div class="scr"><div class="sb"><span>19:20</span><span>5G ▮▮▮</span></div>${inner}</div></div>`;
+const it=(nm,pr='',on=false,extra='')=>`<div class="it ${on?'on':''} ${extra}"><span class="ck">${on?'✓':''}</span><span class="nm">${nm}</span><span class="pr">${pr}</span></div>`;
+const bar=(lbl,val,btn='Concluir')=>`<div class="bar"><div><small>${lbl}</small><b>${val}</b></div><span class="btn">${btn}</span></div>`;
+const FOOT='Telas ilustrativas · Personagem fictício';
 
 const S={
-1:()=>{ c.classList.add('dark'); return hdr(1)+
- `<div class="body" style="top:170px"><div class="kick">Seu Juvenal, 71 · mestre de obras aposentado</div>
-  <h1 style="font-size:104px;margin-top:18px">Quanto comprar<br>pra ceia, <span class="hl">por pessoa</span></h1>
-  <p style="font-size:36px;line-height:1.3;margin:26px 0 0;max-width:640px;color:#d7e6f5">Ele calcula ceia como calculava cimento: conta as cabeças primeiro. Sem faltar e sem sobrar 4 kg de arroz.</p></div>`+
- art(`<g transform="translate(830,1010) scale(1.15)">${juvenal({prop:'trena',armR:[70,10],tape:220,mouth:'smile',eyes:'open',look:[-0.5,0.2],legsOn:true,id:'c1'})}</g>`+cota(70,1150,560,'ceia de 10 = 10 cabeças','#F5B83D'))+
- foot('Personagem ilustrativo','<span class="swipe">arraste →</span>'); },
+1:()=>{ c.classList.add('dark'); return hdr()+
+ `<div class="head" style="top:150px"><div class="kick">Seu Juvenal, 71 · mestre de obras aposentado</div>
+  <h1 style="font-size:96px;margin-top:16px">Ele nunca confiou<br>em aplicativo.<br><span class="hl">Aí veio a ceia.</span></h1>
+  <p style="color:#d7e6f5;max-width:560px">40 anos de obra. Ele sabe que nada sai bom sem planta. Veja como ele montou a ceia no Lugar Certo, passo a passo.</p></div>`+
+ J(800,1010,1.15,{prop:'trena',armR:[70,10],tape:220,mouth:'flat',brow:1.1,look:[-0.5,0.2],legsOn:true})+
+ foot('Personagem fictício','<span class="swipe">arraste →</span>'); },
+
 2:()=>hdr()+
- `<div class="body"><div class="kick">Regra nº 1 da obra</div><h1 style="font-size:84px;margin-top:12px">Antes do material,<br><span class="hl">conte as cabeças.</span></h1>
-  <div class="steps">
-   <div class="step"><b>1</b><p><strong>Conte os adultos.</strong> Criança até uns 10 anos conta como meia porção.</p></div>
-   <div class="step"><b>2</b><p><strong>Escolha 1 prato principal.</strong> Vai servir 2 carnes? Use metade da quantidade de cada.</p></div>
-   <div class="step"><b>3</b><p><strong>Multiplique pela tabela</strong> dos próximos slides. Pronto: é a sua lista.</p></div>
-  </div></div>`+
- art(`<g transform="translate(900,1240) scale(.62)">${juvenal({prop:'calc',armR:[150,20],mouth:'smile',brow:0.8,look:[-0.6,0],id:'c2'})}</g>`)+foot('Arraste para a tabela →'),
+ `<div class="head"><div class="kick">Passo 1 · a planta</div><h1 style="font-size:76px;margin-top:10px">Criou a lista <span class="hl">Ceia 24/12</span></h1>
+ <p>Começou pelo modelo pronto, separado por corredor, e tirou o que não ia usar. A lista nasce organizada.</p></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Ceia 24/12</div><div class="sub">Lista nova · 0 de 14 itens</div><span class="chip">✓ Criada a partir do modelo</span>
+  <div class="sec">Mercearia</div>${it('Arroz 5 kg')}${it('Farofa pronta 500 g')}${it('Uva-passa 200 g')}
+  <div class="sec">Açougue</div>${it('Chester')}${it('Pernil')}
+  <div class="sec">Bebidas</div>${it('Refrigerante 2 L')}${it('Gelo 5 kg')}`)+
+ `<div class="note" style="left:56px;top:640px;transform:rotate(-3deg);width:420px">“Planta primeiro. Tijolo depois.”</div>`+
+ `<div class="tag free" style="left:56px;top:800px;max-width:420px;border-radius:20px">Grátis: 1 lista nova por mês e modelo básico</div>`+
+ J(250,1290,.6,{mouth:'smile',armR:[150,-20],look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
 3:()=>hdr()+
- `<div class="body"><div class="kick">Tabela 1 · o prato principal</div><h1 style="font-size:84px;margin-top:12px">A estrutura<br>da ceia</h1>
-  <div class="tbl">
-   <div class="row"><div class="n">Peru, chester ou frango<small>assado, com osso</small></div><div class="q">450 g</div></div>
-   <div class="row"><div class="n">Pernil ou lombo<small>com osso</small></div><div class="q">350 g</div></div>
-   <div class="row"><div class="n">Carne sem osso<small>maminha, alcatra, lagarto</small></div><div class="q">250 g</div></div>
-   <div class="row"><div class="n">Bacalhau dessalgado<small>se for o prato principal</small></div><div class="q">250 g</div></div>
-  </div><p style="font-size:30px;margin-top:22px;font-weight:600">Por adulto. Duas carnes? Metade de cada.</p></div>`+
- `<div class="note" style="right:56px;bottom:110px;transform:rotate(3deg);max-width:420px">“Osso pesa e ninguém come. Por isso a conta com osso é maior.”</div>`+
- art(`<g transform="translate(170,1300) scale(.55)">${juvenal({mouth:'talk',mouthOpen:.6,armL:[150,30],brow:0.3,look:[0.6,0],id:'c3'})}</g>`)+foot('',''),
+ `<div class="head"><div class="kick">Passo 2 · no corredor</div><h1 style="font-size:76px;margin-top:10px">Marca, digita o preço<br>e <span class="hl">vê o total na hora</span></h1></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Ceia 24/12</div><div class="sub">Comprando · 6 de 14 itens</div><div class="prog"><i style="width:43%"></i></div>
+  ${it('Arroz 5 kg','R$ 26,90',true)}${it('Farofa pronta 500 g','R$ 9,49',true)}${it('Chester 3,5 kg','R$ 89,90',true)}${it('Pernil 4 kg','R$ 103,60',true)}${it('Refrigerante 2 L ×8','R$ 79,20',true)}
+  ${it('Gelo 5 kg ×2','<span class="inp">R$ 31,80</span>',true,'focus')}${it('Panetone ×2','')}${it('Guardanapos','')}
+  ${bar('No carrinho agora','R$ 340,89')}`)+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Mede antes de concretar. Na fila do caixa não tem susto.”</div>`+
+ `<div class="tag free" style="left:56px;top:700px">Grátis</div>`+
+ J(250,1290,.6,{prop:'calc',armR:[150,20],mouth:'smile',brow:0.6,look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
 4:()=>hdr()+
- `<div class="body"><div class="kick">Tabela 2 · acabamento</div><h1 style="font-size:84px;margin-top:12px">Acompanhamentos<br>e sobremesa</h1>
-  <div class="tbl">
-   <div class="row"><div class="n">Arroz<small>cru</small></div><div class="q">70 g</div></div>
-   <div class="row"><div class="n">Farofa<small>pronta</small></div><div class="q">50 g</div></div>
-   <div class="row"><div class="n">Salpicão ou salada de maionese</div><div class="q">120 g</div></div>
-   <div class="row"><div class="n">Frutas</div><div class="q">150 g</div></div>
-   <div class="row"><div class="n">Sobremesa<small>pavê, torta, pudim</small></div><div class="q">1 porção</div></div>
-   <div class="row"><div class="n">Panetone</div><div class="q">1 a cada 8</div></div>
-  </div></div>`+foot('Por adulto, numa ceia com vários pratos.'),
+ `<div class="head"><div class="kick">Passo 3 · código de barras</div><h1 style="font-size:76px;margin-top:10px">Apontou a câmera.<br><span class="hl">O item entrou sozinho.</span></h1></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Ler código de barras</div>
+  <div class="cam"><div style="position:absolute;inset:60px 70px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px">${[...Array(26)].map((_,i)=>`<i style="display:block;width:${[3,6,3,9,3][i%5]}px;height:150px;background:#111"></i>`).join('')}</div><div class="frame" style="width:300px;height:220px"></div><div class="laser"></div></div>
+  <div class="toast" style="top:560px;border-color:#059669"><span class="av" style="background:#059669">✓</span><div><b>Adicionado à lista</b><br><span style="color:#5b6b80">Farofa pronta 500 g</span></div></div>
+  <div style="position:absolute;top:680px;left:0;right:0">${it('Farofa pronta 500 g','R$ 9,49',true)}${it('Panetone ×2','')}</div>`)+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“É o prumo do mercado: não tem como sair torto.”</div>`+
+ `<div class="tag prem" style="left:56px;top:660px">Premium</div>`+
+ J(250,1290,.6,{mouth:'o',mouthOpen:.4,eyes:'wide',brow:-0.8,armL:[150,30],look:[0.6,0]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
 5:()=>hdr()+
- `<div class="body"><div class="kick">Tabela 3 · a fundação</div><h1 style="font-size:84px;margin-top:12px">Bebida e gelo<br><span class="hl">não se economiza</span></h1>
-  <div class="tbl">
-   <div class="row"><div class="n">Refrigerante ou suco</div><div class="q">600 ml a 1 L</div></div>
-   <div class="row"><div class="n">Água</div><div class="q">500 ml</div></div>
-   <div class="row"><div class="n">Gelo</div><div class="q">500 g</div></div>
-  </div></div>`+
- `<div class="note" style="left:64px;top:860px;transform:rotate(-2deg);max-width:560px">“Gelo é fundação. Sem fundação, a festa derrete. É dezembro no Brasil.”</div>`+
- art(`<g transform="translate(860,1290) scale(.72)">${juvenal({mouth:'smile',eyes:'happy',armR:[160,-20],armL:[20,8],id:'c5'})}</g>`)+foot('Por pessoa.'),
+ `<div class="head"><div class="kick">Passo 4 · vistoria</div><h1 style="font-size:76px;margin-top:10px">Em casa, conferiu<br><span class="hl">sacola por sacola</span></h1></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Conferência em casa</div><div class="sub">13 de 14 conferidos</div><div class="prog"><i style="width:93%"></i></div>
+  ${it('Arroz 5 kg','',true)}${it('Farofa pronta 500 g','',true)}${it('Chester 3,5 kg','',true)}${it('Pernil 4 kg','',true)}${it('Refrigerante 2 L ×8','',true)}${it('Panetone ×2','',true)}
+  <div class="it" style="border-color:#b45309;background:#fef3c7"><span class="ck" style="border-color:#b45309"></span><span class="nm"><b>Gelo 5 kg ×2</b><br><span style="font-size:16px;color:#92400e">Falta conferir</span></span></div>
+  ${bar('Conferência','13 de 14','Finalizar')}`)+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Obra só é entregue depois da vistoria. Compra também.”</div>`+
+ `<div class="tag prem" style="left:56px;top:660px">Premium</div>`+
+ J(250,1290,.6,{mouth:'smile',brow:0.9,look:[0.7,0.3],armR:[150,-20]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
 6:()=>hdr()+
- `<div class="body"><div class="kick">Orçamento pronto · 10 adultos</div><h1 style="font-size:80px;margin-top:12px">A lista da ceia<br>de 10 pessoas</h1>
-  <div class="list2">
-   <div>Ave com osso<span>4,5 kg</span></div><div>Arroz<span>700 g</span></div>
-   <div>Farofa pronta<span>500 g</span></div><div>Salpicão<span>1,2 kg</span></div>
-   <div>Frutas<span>1,5 kg</span></div><div>Sobremesa<span>10 porções</span></div>
-   <div>Panetone<span>2 un.</span></div><div>Refri ou suco<span>8 L</span></div>
-   <div>Água<span>5 L</span></div><div>Gelo<span>5 kg</span></div>
+ `<div class="head"><div class="kick">Passo 5 · diário de obra</div><h1 style="font-size:76px;margin-top:10px">A nota fiscal virou<br><span class="hl">histórico de preço</span></h1></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Importar nota fiscal</div><div class="sub">QR Code do cupom lido</div><span class="chip">✓ 14 itens importados com preço</span>
+  ${it('Chester 3,5 kg','R$ 89,90',true)}${it('Pernil 4 kg','R$ 103,60',true)}${it('Refrigerante 2 L ×8','R$ 79,20',true)}
+  <div class="sec">Comparado com a última compra</div>
+  <div class="it"><span class="nm">Arroz 5 kg</span><span class="pr" style="color:#b91c1c">▲ R$ 2,40</span></div>
+  <div class="it"><span class="nm">Refrigerante 2 L</span><span class="pr" style="color:#047857">▼ R$ 0,60</span></div>
+  ${bar('Total da nota','R$ 541,53','Salvar')}`)+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Tudo anotado. Na próxima compra, eu sei se subiu.”</div>`+
+ `<div class="tag prem" style="left:56px;top:660px">Premium</div>`+
+ J(250,1290,.6,{mouth:'smile',eyes:'happy',armL:[150,30]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
+7:()=>hdr()+
+ `<div class="head"><div class="kick">Passo 6 · todo mestre tem ajudante</div><h1 style="font-size:76px;margin-top:10px">Dividiu a lista<br>com o <span class="hl">neto Caio</span></h1></div>`+
+ phone(530,400,`<div class="nav"><span class="bk">‹</span>Ceia 24/12</div><div class="sub">Comprando · 11 de 14 itens</div>
+  <span class="chip"><span class="av" style="width:26px;height:26px;font-size:14px;background:#5b6470">J</span><span class="av" style="width:26px;height:26px;font-size:14px;background:#2563eb">C</span>Compartilhada com Caio</span>
+  <div style="height:150px"></div>
+  ${it('Chester 3,5 kg','R$ 89,90',true)}${it('Refrigerante 2 L ×8','R$ 79,20',true)}<div class="it on" style="background:#dbeafe;border-color:#93c5fd"><span class="ck">✓</span><span class="nm">Gelo 5 kg ×2</span><span class="av" style="width:30px;height:30px;font-size:15px;background:#2563eb">C</span></div>${it('Panetone ×2')}${it('Guardanapos')}
+  <div class="toast" style="top:238px"><span class="av" style="background:#2563eb">C</span><div><b>Caio pegou: Gelo 5 kg ×2</b><br><span style="color:#5b6b80">agora, no outro mercado</span></div></div>
+  ${bar('No carrinho agora','R$ 498,33')}`)+
+ `<div class="note" style="left:56px;top:470px;transform:rotate(-3deg);width:430px">“Eu no açougue, ele no mercado. Ninguém compra repetido.”</div>`+
+ `<div class="tag prem" style="left:56px;top:660px">Premium · +1 pessoa sem pagar a mais</div>`+
+ J(250,1290,.6,{mouth:'grin',eyes:'happy',armR:[160,-30]})+`<div class="tag" style="left:56px;top:930px;color:#5b6b80;font-weight:500;font-size:21px;padding:0">Telas ilustrativas · Personagem fictício</div>`,
+
+8:()=>{ c.classList.add('dark'); return hdr()+
+ `<div class="head"><div class="kick">Vistoria final do Seu Juvenal</div><h1 style="font-size:84px;margin-top:10px">“Aprovado.<br><span class="hl">Pode usar.”</span></h1>
+  <div class="plans">
+   <div class="plan" style="background:#fff;color:#0f172a"><h3>Grátis</h3><ul><li>1 lista nova por mês</li><li>Modelo básico</li><li>Marcar e ver o total antes do caixa</li><li>Finanças da casa no site</li></ul></div>
+   <div class="plan" style="background:#F5B83D;color:#451a03"><h3>Premium</h3><ul><li>Listas ilimitadas</li><li>Código de barras</li><li>Nota fiscal e histórico de preços</li><li>Conferência em casa</li><li>+1 pessoa na mesma assinatura</li></ul></div>
   </div>
-  <p style="font-size:31px;line-height:1.3;margin-top:26px;font-weight:500">Farofa: <strong>UMA</strong>. Combine no grupo quem leva o quê antes, ou chegam três.</p></div>`+
- art(cota(64,1205,1016,'10 cabeças × tabela = esta lista'))+foot('Salve 📌 e use no mercado.'),
-7:()=>{ c.classList.add('dark'); return hdr()+
- `<div class="body"><div class="kick">Dica de bolso do Seu Juvenal</div><h1 style="font-size:74px;margin-top:12px">A 2ª parcela do 13º<br>cai <span class="hl">até 20/12.</span></h1>
-  <p style="font-size:33px;line-height:1.3;margin:22px 0 0;color:#d7e6f5;max-width:900px">Compre antes o que não estraga (arroz, farofa, refri). Carne, frutas e gelo ficam para 1 ou 2 dias antes da ceia.</p>
-  <div class="offer"><p><b>Monte essa lista no Lugar Certo, grátis.</b> No mercado, marque o que pegou e veja o total antes do caixa.</p>
-  <p style="font-size:28px;color:#a7f3d0">No Premium você divide a lista com +1 pessoa, importa a nota fiscal e guarda os preços pro Natal que vem.</p>
-  <span class="pr">14 dias grátis, sem cartão · depois R$ 9,90/mês · cancele quando quiser</span></div>
-  <p style="font-size:30px;margin-top:24px;font-weight:700">Android: Play Store · iPhone e PC: <span style="color:#34d399">lugarcerto.tec.br</span></p></div>`+
- art(`<g transform="translate(900,1300) scale(.5)">${juvenal({mouth:'smile',eyes:'happy',armR:[150,-30],id:'c7'})}</g>`)+
- foot('Quantidades médias de referência. Ajuste ao apetite da sua turma.'); }
+  <p style="color:#fff;font-weight:700;margin-top:24px">Premium: 14 dias grátis, sem cartão. Depois, R$ 9,90/mês. Cancele quando quiser.</p>
+  <p style="color:#d7e6f5;margin-top:8px">Android: Play Store · iPhone e PC: <b style="color:#34d399">lugarcerto.tec.br</b></p></div>`+
+ J(900,1290,.62,{mouth:'grin',eyes:'happy',armR:[150,-40],armL:[20,8]})+foot('Salve 📌 e mande pra quem faz a ceia'); }
 };
 c.innerHTML=S[n]();
 </script></body></html>
