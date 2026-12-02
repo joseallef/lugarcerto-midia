@@ -95,7 +95,7 @@ function scene1(t){
   // celular segurado
   const shake = t>1.2? Math.sin(t*90)*cl((t-1.2)*3)*6:0;
   const sc = 1+0.03*Math.sin(t*2) + eIn(P(t,2.45,2.8))*-0.55;
-  const ox=540+shake, oy=1120+eIn(P(t,2.45,2.8))*200;
+  const ox=540+shake, oy=1060+eIn(P(t,2.45,2.8))*200;
   g+=`<g transform="translate(${ox},${oy}) rotate(${-3+shake*0.3}) scale(${sc})">`;
   // mão
   g+=`<ellipse cx="-330" cy="420" rx="90" ry="70" fill="#7b4a2c"/><ellipse cx="330" cy="330" rx="70" ry="52" fill="#7b4a2c" transform="rotate(-20 330 330)"/>`;
@@ -108,8 +108,9 @@ function scene1(t){
   g+=`<text x="-180" y="-488" font-family="${FU}" font-size="25" fill="#d1fae5">18 participantes · digitando…</text>`;
   // mensagens
   const shown=MSGS.filter(m=>t>=m[0]);
-  const rowH=118; const total=shown.length*rowH; const viewTop=-420, viewH=1000;
+  const rowH=118; const total=shown.length*rowH; const viewTop=-420, viewH=760;
   const scroll=Math.max(0,total-viewH+40);
+  g+=`<clipPath id="msgs"><rect x="-320" y="-438" width="640" height="${viewH+60}"/></clipPath><g clip-path="url(#msgs)">`;
   shown.forEach((m,i)=>{
     const k=eBack(P(t,m[0],m[0]+0.18));
     const y=viewTop+i*rowH-scroll;
@@ -118,14 +119,14 @@ function scene1(t){
        `<text x="26" y="38" font-family="${FU}" font-weight="700" font-size="24" fill="${m[2]}">${esc(m[1])}</text>`+
        `<text x="26" y="80" font-family="${FU}" font-weight="500" font-size="31" fill="#111">${esc(m[3])}</text></g>`;
   });
-  g+=`</g>`;
+  g+=`</g></g>`;
   // contador de não lidas
   const n=Math.round(eIn(P(t,0.2,2.4))*312);
   const pul=1+0.12*Math.sin(t*20)*cl(t-0.5);
   g+=`<g transform="translate(300,-600) scale(${pul})"><circle r="76" fill="#E5484D" stroke="#fff" stroke-width="8"/><text y="18" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="${n>99?50:58}" fill="#fff">${n}</text></g>`;
   g+=`</g>`;
   // legenda
-  g+=cap([{t:'Dezembro.',hl:false},{t:'Grupo da família:',hl:true}],200,P(t,0.05,0.6),{size:88});
+  g+=cap([{t:'Dezembro.',hl:false},{t:'Grupo da família:',hl:true}],250,P(t,0.05,0.6),{size:88});
   return g;
 }
 
@@ -164,7 +165,7 @@ function scene2(t){
   if(!shouting){ for(let i=0;i<3;i++){ const k=((t*2+i/3)%1); g+=`<circle cx="790" cy="900" r="${60+k*140}" fill="none" stroke="#E5484D" stroke-width="8" opacity="${1-k}"/>`; } }
   // cartão de apresentação (estilo reality)
   const ck=eOut(P(t,3.0,3.35));
-  g+=`<g transform="translate(${lerp(-700,0,ck)},0)"><g transform="translate(40,1580) rotate(-3)"><rect width="680" height="210" rx="28" fill="#022c22"/><rect x="0" y="0" width="22" height="210" rx="11" fill="#F5B83D"/>`+
+  g+=`<g transform="translate(${lerp(-700,0,ck)},0)"><g transform="translate(40,1250) rotate(-3)"><rect width="680" height="210" rx="28" fill="#022c22"/><rect x="0" y="0" width="22" height="210" rx="11" fill="#F5B83D"/>`+
     `<text x="52" y="86" font-family="${FD}" font-weight="800" font-size="74" fill="#fff">Val, 54</text>`+
     `<text x="52" y="140" font-family="${FU}" font-weight="600" font-size="34" fill="#F5B83D">anfitriã da ceia de 18 pessoas</text>`+
     `<text x="52" y="184" font-family="${FU}" font-weight="500" font-size="30" fill="#d1fae5">312 mensagens não lidas</text></g></g>`;
@@ -218,10 +219,10 @@ function scene3(t){
   g+='</g>';
   // contagem
   const L=[{t:'Natal passado:',hl:true}];
-  g+=cap(L,200,P(t,6.3,6.7),{size:84});
+  g+=cap(L,250,P(t,6.3,6.7),{size:84});
   const facts=[['3 farofas',7.0,'#fff','#022c22'],['nenhum gelo',7.6,'#E5484D','#fff'],['R$ 1.087 no caixa 😱',8.3,'#022c22','#fff']];
   facts.forEach(([s,t0,bg,ink],i)=>{ const k=eBack(P(t,t0,t0+0.25)); if(k<=0) return; const w=s.length*36+70;
-    g+=`<g transform="translate(${60+w/2},${330+i*118}) rotate(${i%2?2:-2}) scale(${k})"><rect x="${-w/2}" y="-62" width="${w}" height="96" rx="20" fill="${bg}"/><text x="0" y="8" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="62" fill="${ink}">${esc(s)}</text></g>`; });
+    g+=`<g transform="translate(${60+w/2},${370+i*118}) rotate(${i%2?2:-2}) scale(${k})"><rect x="${-w/2}" y="-62" width="${w}" height="96" rx="20" fill="${bg}"/><text x="0" y="8" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="62" fill="${ink}">${esc(s)}</text></g>`; });
   return g;
 }
 
@@ -304,18 +305,18 @@ function scene5(t){
   let g=`<defs><radialGradient id="bg5" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#022c22"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bg5)"/>`;
   g+=garland(t,24,1080,9,36,1);
   const k=eBack(P(t,T5,T5+0.45));
-  const ph=phoneUI(t,540,lerp(2200,1180,k),0.86,lerp(12,-2,k));
+  const ph=phoneUI(t,540,lerp(2200,990,k),0.68,lerp(12,-2,k));
   g+=ph.svg;
   // toast do Jorge
   const jt=T5+0.6+8*STEP+0.15; const jk=P(t,jt,jt+0.25)*(1-P(t,jt+1.7,jt+1.95));
   if(jk>0){ const s=eBack(cl(jk)); g+=`<g transform="translate(540,${560}) scale(${s})"><rect x="-380" y="-62" width="760" height="124" rx="32" fill="#fff" stroke="#2563eb" stroke-width="6"/><circle cx="-310" cy="0" r="40" fill="#2563eb"/><text x="-310" y="14" text-anchor="middle" font-family="${FU}" font-weight="700" font-size="38" fill="#fff">J</text><text x="-250" y="-6" font-family="${FU}" font-weight="700" font-size="34" fill="#0f172a">Jorge pegou: Gelo 5 kg ×2 🧊</text><text x="-250" y="36" font-family="${FU}" font-weight="500" font-size="26" fill="#5b6b80">agora mesmo, no outro mercado</text></g>`; }
   // legendas
   const c1=P(t,T5+0.2,T5+0.6)*(1-P(t,T5+3.6,T5+3.8));
-  if(c1>0) g+=cap([{t:'Uma lista. Ela e o Jorge',hl:false},{t:'marcando ao mesmo tempo.',hl:true}],170,c1,{size:68});
+  if(c1>0) g+=cap([{t:'Uma lista. Ela e o Jorge',hl:false},{t:'marcando ao mesmo tempo.',hl:true}],250,c1,{size:68});
   const c2=P(t,T5+3.8,T5+4.2);
-  if(c2>0) g+=cap([{t:'E o total aparece',hl:false},{t:'ANTES do caixa.',hl:'#F5B83D'}],170,c2,{size:76});
+  if(c2>0) g+=cap([{t:'E o total aparece',hl:false},{t:'ANTES do caixa.',hl:'#F5B83D'}],250,c2,{size:76});
   // pulso no total
-  if(t>T5+4.0){ const pk=Math.sin((t-T5-4.0)*8)*0.5+0.5; g+=`<rect x="222" y="1662" width="380" height="140" rx="24" fill="none" stroke="#F5B83D" stroke-width="10" opacity="${0.4+0.6*pk}"/>`; }
+  if(t>T5+4.0){ const pk=Math.sin((t-T5-4.0)*8)*0.5+0.5; g+=`<rect x="280" y="1362" width="312" height="118" rx="24" fill="none" stroke="#F5B83D" stroke-width="10" opacity="${0.4+0.6*pk}"/>`; }
   return g;
 }
 
@@ -329,11 +330,11 @@ function scene6(t){
   g+=`<g transform="translate(330,1000) rotate(-6)"><rect x="-190" y="-150" width="380" height="300" rx="40" fill="#0b0f19"/><rect x="-170" y="-130" width="340" height="260" rx="26" fill="#fff"/><text x="0" y="-60" text-anchor="middle" font-family="${FU}" font-weight="500" font-size="28" fill="#5b6b80">No carrinho</text><text x="0" y="10" text-anchor="middle" font-family="${FU}" font-weight="700" font-size="54" fill="#047857">${BR(TOTAL)}</text><text x="0" y="70" text-anchor="middle" font-family="${FU}" font-weight="600" font-size="26" fill="#059669">12 de 12 itens ✓</text></g>`;
   // Val dançando
   const dance=t>s0+0.7; const b=dance? Math.abs(Math.sin((t-s0)*9))*-40:0; const sw=dance?Math.sin((t-s0)*9)*8:0;
-  g+=`<g transform="translate(540,${2250+b}) rotate(${sw}) scale(1.4)"><g transform="translate(0,-350)">${val({eyes:dance?'happy':'open',mouth:dance?'grin':'smile',brow:0.4,armL:dance?[160+sw*3,-40]:[20,10],armR:dance?[160-sw*3,-40]:[20,10],shades:1,shadesY:-96,legsOn:false,id:'s6'})}</g></g>`;
+  g+=`<g transform="translate(540,${2330+b}) rotate(${sw}) scale(1.4)"><g transform="translate(0,-350)">${val({eyes:dance?'happy':'open',mouth:dance?'grin':'smile',brow:0.4,armL:dance?[160+sw*3,-40]:[20,10],armR:dance?[160-sw*3,-40]:[20,10],shades:1,shadesY:-96,legsOn:false,id:'s6'})}</g></g>`;
   // carimbo
   const sk=P(t,s0+0.55,s0+0.75); if(sk>0){ const s=lerp(2.6,1,eOut(sk)); g+=`<g transform="translate(540,1250) rotate(-8) scale(${s*0.8})" opacity="${cl(sk*2)}"><rect x="-260" y="-100" width="520" height="200" rx="26" fill="none" stroke="#E5484D" stroke-width="16"/><text x="0" y="44" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="132" fill="#E5484D">BATEU!</text></g>`; }
   g+=confetti(t,s0+0.6,560,1000,110);
-  g+=cap([{t:'Bateu certinho.',hl:true}],200,P(t,s0+0.7,s0+1.1),{size:92});
+  g+=cap([{t:'Bateu certinho.',hl:true}],250,P(t,s0+0.7,s0+1.1),{size:92});
   // piada da farofa
   g+=bubble(330,520,'E a farofa, Val?',P(t,s0+1.6,s0+1.85),{size:54,tail:'bl',rot:-3,fill:'#fef3c7',stroke:'#d97706'});
   g+=`<g opacity="${cl(P(t,s0+1.6,s0+1.8))}"><circle cx="110" cy="640" r="44" fill="#d97706"/><text x="110" y="656" text-anchor="middle" font-family="${FU}" font-weight="700" font-size="34" fill="#fff">Zé</text></g>`;
@@ -348,16 +349,16 @@ function scene7(t){
   g+=`<circle cx="540" cy="760" r="${600+20*Math.sin(t*2)}" fill="#065f46" opacity=".6"/>`;
   g+=garland(t,30,1080,9,40,3);
   const k=eBack(P(t,s0,s0+0.45));
-  g+=`<g transform="translate(540,420) scale(${k})">${brandIcon(-70,-70,140)}</g>`;
-  g+=`<text x="540" y="590" text-anchor="middle" font-family="${FU}" font-weight="700" font-size="64" fill="#fff" opacity="${cl(P(t,s0+0.2,s0+0.5))}" letter-spacing="-1">Lugar Certo</text>`;
+  g+=`<g transform="translate(540,260) scale(${k})">${brandIcon(-70,-70,140)}</g>`;
+  g+=`<text x="540" y="420" text-anchor="middle" font-family="${FU}" font-weight="700" font-size="64" fill="#fff" opacity="${cl(P(t,s0+0.2,s0+0.5))}" letter-spacing="-1">Lugar Certo</text>`;
   const h=eOut(P(t,s0+0.4,s0+0.8));
-  g+=`<g opacity="${h}" transform="translate(0,${(1-h)*40})"><text x="540" y="770" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="104" fill="#fff">Sua ceia cabe</text><text x="540" y="890" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="104" fill="#F5B83D">numa lista.</text></g>`;
+  g+=`<g opacity="${h}" transform="translate(0,${(1-h)*40})"><text x="540" y="600" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="104" fill="#fff">Sua ceia cabe</text><text x="540" y="720" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="104" fill="#F5B83D">numa lista.</text></g>`;
   const o=eOut(P(t,s0+0.9,s0+1.3));
-  g+=`<g opacity="${o}"><text x="540" y="990" text-anchor="middle" font-family="${FU}" font-weight="500" font-size="40" fill="#d1fae5">Monte sua lista grátis e veja</text><text x="540" y="1042" text-anchor="middle" font-family="${FU}" font-weight="500" font-size="40" fill="#d1fae5">o total antes de chegar ao caixa.</text></g>`;
+  g+=`<g opacity="${o}"><text x="540" y="820" text-anchor="middle" font-family="${FU}" font-weight="500" font-size="40" fill="#d1fae5">Monte sua lista grátis e veja</text><text x="540" y="872" text-anchor="middle" font-family="${FU}" font-weight="500" font-size="40" fill="#d1fae5">o total antes de chegar ao caixa.</text></g>`;
   const pk=eBack(P(t,s0+1.3,s0+1.65));
-  g+=`<g transform="translate(540,1170) scale(${pk})"><rect x="-440" y="-70" width="880" height="140" rx="70" fill="#F5B83D"/><text x="0" y="-8" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="44" fill="#022c22">Premium: lista a dois, 14 dias grátis</text><text x="0" y="40" text-anchor="middle" font-family="${FU}" font-weight="600" font-size="29" fill="#022c22">sem cartão · depois R$ 9,90/mês · cancele quando quiser</text></g>`;
+  g+=`<g transform="translate(540,1000) scale(${pk})"><rect x="-440" y="-70" width="880" height="140" rx="70" fill="#F5B83D"/><text x="0" y="-8" text-anchor="middle" font-family="${FD}" font-weight="800" font-size="44" fill="#022c22">Premium: lista a dois, 14 dias grátis</text><text x="0" y="40" text-anchor="middle" font-family="${FU}" font-weight="600" font-size="29" fill="#022c22">sem cartão · depois R$ 9,90/mês · cancele quando quiser</text></g>`;
   const lk=eBack(P(t,s0+1.7,s0+2.05));
-  g+=`<g transform="translate(60,1300)" opacity="${cl(lk)}"><g transform="translate(160,160) scale(${lk}) translate(-160,-160)"><rect x="-14" y="-14" width="348" height="348" rx="34" fill="#fff"/><image href="${QR}" x="0" y="0" width="320" height="320" style="image-rendering:pixelated"/><rect x="122" y="122" width="76" height="76" rx="16" fill="#fff"/>${brandIcon(128,128,64)}</g>`+
+  g+=`<g transform="translate(60,1110)" opacity="${cl(lk)}"><g transform="translate(160,160) scale(${lk}) translate(-160,-160)"><rect x="-14" y="-14" width="348" height="348" rx="34" fill="#fff"/><image href="${QR}" x="0" y="0" width="320" height="320" style="image-rendering:pixelated"/><rect x="122" y="122" width="76" height="76" rx="16" fill="#fff"/>${brandIcon(128,128,64)}</g>`+
     `<text x="370" y="70" font-family="${FD}" font-weight="800" font-size="46" fill="#fff">Aponte a câmera</text>`+
     `<text x="370" y="122" font-family="${FU}" font-weight="600" font-size="31" fill="#d1fae5">ou acesse</text>`+
     `<text x="370" y="172" font-family="${FU}" font-weight="700" font-size="34" fill="#34d399">lugarcerto.tec.br/baixar</text>`+

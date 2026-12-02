@@ -1,5 +1,6 @@
-import numpy as np, wave
-SR=44100; DUR=24.0; N=int(SR*DUR)
+import numpy as np, wave, sys
+MODE=sys.argv[1] if len(sys.argv)>1 else 'reels'
+SR=44100; DUR=float(sys.argv[2]) if len(sys.argv)>2 else 24.0; N=int(SR*DUR)
 mix=np.zeros((N,2))
 def note(m): return 440*2**((m-69)/12)
 def env(n,a=0.005,d=0.3,sus=0.0,rel=0.05):
@@ -101,44 +102,86 @@ def section(t0,t1,full=True,melody=True,bassOn=True,kickOn=True,up=0,density=1):
                     te=t+e*B/2
                     if te<t1: put(sleigh(e),te,0.12,-0.4)
         t+=B*4; bar+=1
-# intro tensa: pulso subindo (0-2.8)
-for i in range(int(2.8/(B/2))):
-    te=i*B/2; put(shaker(),te,0.12,0.3); put(pluck(60+ (i//2)%8),te,0.11,-0.2)
-    if i%2==0: put(kick(),te,0.35)
-section(2.8,6.0,full=True,melody=False)
-section(6.0,9.6,full=True,melody=True)
-# 9.6 scratch + silêncio, 10.1 drop
-put(scratch(),9.6,0.55)
-put(kick(),10.1,0.9); put(bass(36),10.1,0.6); 
-for m in [60,64,67,72]: put(bell(m,1.2,2),10.1,0.12)
-put(kick(),10.5,0.7); put(bass(43),10.5,0.5)
-section(10.95,16.6,full=True,melody=True)
-section(16.6,19.8,full=True,melody=True,density=2)
-section(19.8,23.0,full=True,melody=True)
-# acorde final
-for m in [48,60,64,67,72,76]: put(bell(m,2.0,1.5),23.0,0.14)
-put(kick(),23.0,0.6); put(bass(36,1.2),23.0,0.5)
+
+# ---------- refrão: Jingle Bells (J. Pierpont, 1857, domínio público), arranjo próprio ----------
+# (colcheia_inicial, duração_em_colcheias, midi) por compasso
+JB=[[(0,2,76),(2,2,76),(4,4,76)],[(0,2,76),(2,2,76),(4,4,76)],[(0,2,76),(2,2,79),(4,3,72),(7,1,74)],[(0,8,76)],
+    [(0,2,77),(2,2,77),(4,3,77),(7,1,77)],[(0,2,77),(2,2,76),(4,2,76),(6,1,76),(7,1,76)],
+    [(0,2,76),(2,2,74),(4,2,74),(6,2,76)],[(0,4,74),(4,4,79)]]
+JB2=JB[:6]+[[(0,2,79),(2,2,79),(4,2,77),(6,2,74)],[(0,8,72)]]
+JCH=[(48,[64,67,72]),(48,[64,67,72]),(48,[64,67,72]),(48,[64,67,72]),(41,[65,69,72]),(48,[64,67,72]),(50,[62,66,69,72]),(43,[62,67,71])]
+JCH2=JCH[:6]+[(43,[62,67,71]),(48,[64,67,72])]
+def lead(m,dur):
+    n=int(dur*SR); t=np.arange(n)/SR; f=note(m)*(1+0.004*np.sin(2*np.pi*5.5*t)*np.minimum(1,t/0.2))
+    ph=2*np.pi*np.cumsum(f)/SR
+    s=np.sin(ph)+0.45*np.sin(2*ph)+0.18*np.sin(3*ph)
+    return s*np.minimum(1,t/0.01)*np.minimum(1,np.maximum(0,(dur-t))/0.04)*(0.75+0.25*np.exp(-t*4))
+def jingle(t0,bpm=160,second=False,bars=8,lv=1.0,start=0):
+    E=60/bpm/2
+    mel=JB2 if second else JB; chs=JCH2 if second else JCH
+    for b in range(bars):
+        tb=t0+b*8*E; root,ch=chs[(b+start)%8]
+        for e in range(8):
+            te=tb+e*E
+            put(sleigh(e),te,0.13*lv,-0.45)
+            if e in (0,4): put(kick(),te,0.5*lv)
+            if e in (2,6): put(shaker(),te,0.22*lv,0.3)
+            if e in (0,4): put(bass(root-12,E*1.8),te,0.42*lv)
+            if e in (2,6): put(bass(root-12+7,E*1.6),te,0.3*lv)
+            if e in (1,3,5,7):
+                for m in ch: put(pluck(m-12,0.25),te,0.06*lv,-0.25)
+        for (o,d,m) in mel[(b+start)%8]:
+            te=tb+o*E
+            put(lead(m,d*E*0.92),te,0.15*lv,0.1)
+            put(bell(m+12,0.7,2.0),te,0.07*lv,0.25)
+    return t0+bars*8*E
+if MODE=='reels':
+  # intro tensa: pulso subindo (0-2.8)
+ for i in range(int(2.8/(B/2))):
+     te=i*B/2; put(shaker(),te,0.12,0.3); put(pluck(60+ (i//2)%8),te,0.11,-0.2)
+     if i%2==0: put(kick(),te,0.35)
+ section(2.8,6.0,full=True,melody=False)
+ section(6.0,9.6,full=True,melody=True)
+ # 9.6 scratch + silêncio, 10.1 drop
+ put(scratch(),9.6,0.55)
+ put(kick(),10.1,0.9); put(bass(36),10.1,0.6); 
+ for m in [60,64,67,72]: put(bell(m,1.2,2),10.1,0.12)
+ put(kick(),10.5,0.7); put(bass(43),10.5,0.5)
+ end=jingle(10.95,160,second=False,bars=4)
+ jingle(end,160,second=True,bars=4,start=4)
+ # acorde final
+ for m in [48,60,64,67,72,76]: put(bell(m,2.0,1.5),23.0,0.14)
+ put(kick(),23.0,0.6); put(bass(36,1.2),23.0,0.5)
+
+else:
+ t=0.3
+ t=jingle(t,150,False,8)
+ t=jingle(t,150,True,8)
+ for m in [48,60,64,67,72,76]: put(bell(m,2.0,1.5),t,0.14)
+ put(kick(),t,0.6); put(bass(36,1.2),t,0.5)
 music=mix.copy(); mix[:]=0
 
 # ---------- efeitos ----------
-MSGS=[0.25,0.55,0.80,1.02,1.22,1.40,1.56,1.70,1.83,1.95,2.06,2.16,2.25]
-for i,tm in enumerate(MSGS): put(blip(800+i*40,1300+i*50),tm,0.35,(-0.4 if i%2 else 0.4))
-for tm in [2.8,6.0,10.95,16.6,19.8]: put(whoosh(0.35),tm-0.12,0.35)
-put(pop(),3.0,0.35); put(pop(),3.35,0.35); put(thud(),4.35,0.5); put(whoosh(0.3,False),4.35,0.3)
-for k in range(10): put(beep(),6.45+k*0.22,0.18)
-for tm in [7.0,7.6]: put(pop(),tm,0.4)
-put(wah(),8.3,0.32)
-put(whoosh(0.45),10.1,0.35); put(bell(96,0.8,1),10.55,0.25); put(bell(103,0.6,1),10.6,0.15)
-T5=10.95; STEP=0.34
-for i in range(12): put(tick(),T5+0.6+i*STEP,0.28,0.2)
-put(blip(1000,1600,0.12),T5+0.6+8*STEP+0.15,0.35); put(blip(1300,2000,0.12),T5+0.6+8*STEP+0.28,0.3)
-put(bell(91,0.9,1.2),T5+4.0,0.22)
-s0=16.6
-put(thud(),s0+0.55,0.6); put(kaching(),s0+0.6,0.45)
-for i in range(6): put(pop(),s0+0.62+i*0.05,0.12,(i%3-1)*0.6)
-put(pop(),s0+1.6,0.35); put(pop(),s0+2.3,0.35)
-put(bell(84,1.2,1),19.8,0.3); put(bell(91,1.2,1),19.95,0.22)
-put(pop(),19.8+1.3,0.3)
+if MODE=='reels':
+ MSGS=[0.25,0.55,0.80,1.02,1.22,1.40,1.56,1.70,1.83,1.95,2.06,2.16,2.25]
+ for i,tm in enumerate(MSGS): put(blip(800+i*40,1300+i*50),tm,0.35,(-0.4 if i%2 else 0.4))
+ for tm in [2.8,6.0,10.95,16.6,19.8]: put(whoosh(0.35),tm-0.12,0.35)
+ put(pop(),3.0,0.35); put(pop(),3.35,0.35); put(thud(),4.35,0.5); put(whoosh(0.3,False),4.35,0.3)
+ for k in range(10): put(beep(),6.45+k*0.22,0.18)
+ for tm in [7.0,7.6]: put(pop(),tm,0.4)
+ put(wah(),8.3,0.32)
+ put(whoosh(0.45),10.1,0.35); put(bell(96,0.8,1),10.55,0.25); put(bell(103,0.6,1),10.6,0.15)
+ T5=10.95; STEP=0.34
+ for i in range(12): put(tick(),T5+0.6+i*STEP,0.28,0.2)
+ put(blip(1000,1600,0.12),T5+0.6+8*STEP+0.15,0.35); put(blip(1300,2000,0.12),T5+0.6+8*STEP+0.28,0.3)
+ put(bell(91,0.9,1.2),T5+4.0,0.22)
+ s0=16.6
+ put(thud(),s0+0.55,0.6); put(kaching(),s0+0.6,0.45)
+ for i in range(6): put(pop(),s0+0.62+i*0.05,0.12,(i%3-1)*0.6)
+ put(pop(),s0+1.6,0.35); put(pop(),s0+2.3,0.35)
+ put(bell(84,1.2,1),19.8,0.3); put(bell(91,1.2,1),19.95,0.22)
+ put(pop(),19.8+1.3,0.3)
+
 sfx=mix.copy()
 
 # duck music under sfx a little + fades
@@ -149,5 +192,5 @@ out*=fade[:,None]
 peak=np.max(np.abs(out)); out=out/peak*0.89
 out=np.tanh(out*1.15)/np.tanh(1.15)
 pcm=(out*32767).astype(np.int16)
-w=wave.open('audio.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+w=wave.open('audio.wav' if MODE=='reels' else 'trilha.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 print('ok',peak)
