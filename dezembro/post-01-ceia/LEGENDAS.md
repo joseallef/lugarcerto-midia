@@ -31,7 +31,12 @@
 - As versões 9:16 deixam livres o topo (nome do perfil) e a base (campo de resposta) e repetem o link.
 - Os pins têm 1000x1500 e título com as palavras que as pessoas buscam ("lista de compras", "ceia de Natal").
 
-**Música:** todas as versões em vídeo usam a trilha própria `trilha/trilha-natal-lugarcerto.mp3`, um arranjo de Jingle Bells. A melodia é de 1857, está em domínio público, e a gravação foi feita do zero. Não há risco de bloqueio por direitos autorais. Se for usar uma música da biblioteca do app, perfil comercial só pode usar a **Biblioteca de Música Comercial** (TikTok) ou as músicas liberadas para contas comerciais (Instagram). Hits do momento ficam fora: o uso comercial pode gerar remoção e processo.
+**Música:** cada vídeo tem uma trilha diferente, todas próprias, em `trilha/`:
+- Reels da Val: `01-jingle-bells-pop.mp3`.
+- Carrossel em vídeo do Seu Juvenal: `02-we-wish-valsinha-sanfona.mp3` (We Wish You a Merry Christmas em valsinha de sanfona com triângulo).
+- Story das passas: `03-deck-the-halls-bossa.mp3` (Deck the Halls em bossa, com cavaquinho e pandeiro).
+
+As melodias são tradicionais e estão em domínio público, os arranjos e as gravações foram feitos do zero, e não há letra. As letras em português de algumas dessas músicas podem ter autor, por isso as trilhas são só instrumentais. Se for usar uma música da biblioteca do app, perfil comercial só pode usar a **Biblioteca de Música Comercial** (TikTok) ou as músicas liberadas para contas comerciais (Instagram). Hits do momento ficam fora: o uso comercial pode gerar remoção e processo.
 
 ## Padrão de texto
 

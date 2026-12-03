@@ -43,6 +43,24 @@
 | 19 | qua 30/12, 18h | Imagem | Elenco | Enquete "o que não pode faltar na virada?" |
 | 20 | qui 31/12, 10h | Reels | Elenco | Retrospectiva do elenco e Feliz 2027 |
 
+## Trilhas do mês (uma diferente por vídeo, para não enjoar)
+
+Todas são instrumentais, com melodia em domínio público e arranjo e gravação próprios.
+
+| Post | Personagem | Trilha |
+|---|---|---|
+| 1 | Val | Jingle Bells, pop festivo ✅ |
+| 2 | Seu Juvenal | We Wish You a Merry Christmas, valsinha de sanfona ✅ |
+| 3 | Marina e Tetê | Deck the Halls, bossa com cavaquinho ✅ |
+| 4 e 13 | Kauã | Joy to the World, pop-rock de garagem |
+| 6 e 18 | Priscila | O Tannenbaum, lo-fi tranquilo |
+| 7 e 16 | Seu Juvenal | Good King Wenceslas, xote de sanfona |
+| 8 | Elenco | Marca sonora original do Lugar Certo (abre o concurso) |
+| 10 e 17 | Marina e Tetê | God Rest Ye Merry Gentlemen, tango dramático (o debate) |
+| 11 | Val | Jingle Bells, versão acústica |
+| 15 | Elenco | Noite Feliz, caixinha de música |
+| 20 | Elenco | Auld Lang Syne, samba de virada |
+
 ## Concurso cultural (postagem 8)
 
 - **Mecânica:** comentar a história do maior perrengue de ceia. Uma comissão escolhe as 3 melhores por criatividade e humor. Cada vencedor ganha 12 meses de Premium.
